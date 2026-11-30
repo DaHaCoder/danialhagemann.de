@@ -16,3 +16,9 @@ This is the time dependent Schrödinger equation with `\mathrm{i}`.
 $$\mathrm{i} \hbar \frac{\partial}{\partial t} \Psi(\boldsymbol{r},t) = \biggl(- \frac{\hbar^2}{2m} \boldsymbol{\nabla}^2 + \hat{V}(\boldsymbol{r}) \biggr) \Psi(\boldsymbol{r},t).$$
 
 Maybe, the macro for the complex numbers, `"\\C":"\\mathbb{C}"` works ... $\C$.
+
+This is an example for an animation to derive the formula of the radioactive decay (maybe more particle physics than quantum mechanics).
+
+### Interactive Vector Derivation (MWE: Radioactive Decay)
+
+{% include motion-canvas.html src="/assets/animations/radioactive-decay.js" %}
