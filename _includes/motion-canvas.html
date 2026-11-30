@@ -1,4 +1,12 @@
 {% unless page.motion_canvas_loaded %}
+  <script type="importmap">
+    {
+      "imports": {
+        "@motion-canvas/core": "{{ '/assets/js/mc-core.js' | relative_url }}",
+        "@motion-canvas/2d": "{{ '/assets/js/mc-2d.js' | relative_url }}"
+      }
+    }
+  </script>
   <script type="module" src="{{ '/assets/js/motion-canvas-player.js' | relative_url }}"></script>
   <style>
     .mc-container {
@@ -43,11 +51,26 @@
   </style>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const player = entry.target;
+            const lazySrc = player.dataset.src;
+            if (lazySrc && !player.getAttribute("src")) {
+              player.setAttribute("src", lazySrc);
+            }
+            observer.unobserve(player);
+          }
+        });
+      }, { rootMargin: "200px" });
+
       document.querySelectorAll(".mc-container").forEach((container) => {
         const player = container.querySelector("motion-canvas-player");
         const btn = container.querySelector(".mc-toggle-btn");
         const playIcon = btn.querySelector(".mc-icon-play");
         const pauseIcon = btn.querySelector(".mc-icon-pause");
+
+        observer.observe(player);
 
         let isPlaying = player.getAttribute("auto") !== "false";
 
@@ -61,6 +84,9 @@
         updateIcon(isPlaying);
 
         btn.addEventListener("click", () => {
+          if (!player.getAttribute("src") && player.dataset.src) {
+            player.setAttribute("src", player.dataset.src);
+          }
           if (typeof player.togglePlayback === "function") {
             player.togglePlayback();
             updateIcon(!isPlaying);
@@ -95,7 +121,7 @@
 
   <div class="mc-player-box">
     <motion-canvas-player
-      src="{{ include.src | relative_url }}"
+      data-src="{{ include.src | relative_url }}"
       style="width: 100%; aspect-ratio: {{ include.ratio | default: '1400 / 240' }}; display: block;"
       auto="{{ include.auto | default: 'true' }}"
     ></motion-canvas-player>
