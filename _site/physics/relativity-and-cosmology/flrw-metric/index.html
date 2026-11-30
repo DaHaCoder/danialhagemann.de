@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- Favicon files -->
+<!-- ============= -->
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/assets/images/favicon/site.webmanifest">
+<link rel="mask-icon" href="/assets/images/favicon/safari-pinned-tab.svg" color="#5e81ac">
+<link rel="shortcut icon" href="/assets/images/favicon/favicon.ico">
+<meta name="msapplication-TileColor" content="#2b5797">
+<meta name="msapplication-config" content="/assets/images/favicon/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+<!-- ============= -->
+
+
+<!-- Use of fontawesome -->
+<!-- ================== -->
+<script src="https://kit.fontawesome.com/47b825aa10.js" crossorigin="anonymous"></script>
+<!-- ================== -->
+
+
+<!-- Use of iconify design -->
+<!-- ===================== -->
+<!-- <script src="https://code.iconify.design/iconify-icon/1.0.0-beta.3/iconify-icon.min.js"></script> -->
+<script src="https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+<!-- ===================== -->
+
+<!-- Use of KaTeX -->
+<!-- ============ -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.0/dist/katex.min.css" integrity="sha384-t5CR+zwDAROtph0PXGte6ia8heboACF9R5l/DiY+WZ3P2lxNgvJkQk5n7GPvLMYw" crossorigin="anonymous">
+
+<!-- <link rel="stylesheet" href="/assets/css/katex.min.css"> -->
+
+<!-- The loading of KaTeX is deferred to speed up page rendering -->
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.13.0/dist/katex.min.js" integrity="sha384-FaFLTlohFghEIZkw6VGwmf9ISTubWAVYW8tG8+w2LAIftJEULZABrF9PPFv+tVkH" crossorigin="anonymous"></script>
+
+<!-- To automatically render math in text elements, include the auto-render extension: -->
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.13.0/dist/contrib/auto-render.min.js" integrity="sha384-bHBqxz8fokvgoJ/sc17HODNxa42TlaEhB+w8ZJXTc2nZf1VgEaFZeZvT4Mznfz0v" crossorigin="anonymous"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+          // customised options
+          // • auto-render specific keys, e.g.:
+          delimiters:
+            [
+            {left: "$$", right: "$$", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false},
+            {left: "\\[", right: "\\]", display: true}
+            ],
+          // • rendering keys, e.g.:
+          throwOnError : false,
+          macros: {
+            // --- Hilfsmakros für optionale [...] Argumente (wie im physics-Paket) ---
+            "\\ddOpt": "\\,\\mathrm{d}^{#1}#2",
+            "\\ddNoOpt": "\\,\\mathrm{d}#1",
+            "\\dvOpt": "\\frac{\\mathrm{d}^{#1}#2}{\\mathrm{d}#3^{#1}}",
+            "\\dvNoOpt": "\\frac{\\mathrm{d}#1}{\\mathrm{d}#2}",
+            "\\pdvOpt": "\\frac{\\partial^{#1}#2}{\\partial #3^{#1}}",
+            "\\pdvNoOpt": "\\frac{\\partial #1}{\\partial #2}",
+
+            // --- Eigentliche physics-Makros ---
+            "\\dd": "\\@ifnextchar[{\\ddOpt}{\\ddNoOpt}",
+            "\\dv": "\\@ifnextchar[{\\dvOpt}{\\dvNoOpt}",
+            "\\pdv": "\\@ifnextchar[{\\pdvOpt}{\\pdvNoOpt}",
+
+            // --- Sets & Konstanten ---
+            "\\N": "\\mathbb{N}",
+            "\\Z": "\\mathbb{Z}",
+            "\\Q": "\\mathbb{Q}",
+            "\\R": "\\mathbb{R}",
+            "\\C": "\\mathbb{C}",
+            "\\D": "\\mathrm{d}",
+            "\\E": "\\mathrm{e}",
+            "\\I": "\\mathrm{i}",
+
+            // --- Vektoren & Operatoren ---
+            "\\vb": "\\boldsymbol{#1}",
+            "\\vu": "\\hat{\\boldsymbol{#1}}",
+            "\\vdot": "\\boldsymbol{\\cdot}",
+            "\\cp": "\\boldsymbol{\\times}",
+            "\\grad": "\\boldsymbol{\\nabla} #1",
+            "\\div": "\\boldsymbol{\\nabla \\cdot #1}",
+            "\\curl": "\\boldsymbol{\\nabla \\times #1}",
+            "\\laplacian": "\\nabla^{2} #1",
+            "\\box": "\\Box #1"
+          }
+        });
+    });
+</script>
+<!-- ============ -->
+
+</head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Begin font CSS files -->
+<link rel="stylesheet" href="/assets/fonts/cm/Sans/cmun-sans.css">
+<link rel="stylesheet" href="/assets/fonts/cm/Typewriter/cmun-typewriter.css">
+<!-- End font CSS files -->
+
+<link rel="stylesheet" href="/assets/css/main.css">
+
+<body>
+
+<nav class="topnav">
+  <header>
+  <ul style="white-space: nowrap;">
+    <li><a href="/index.html"><i class="fas fa-home"></i> Home </a></li>
+    <li><a href="/about/"><i class="fas fa-address-card"></i> About </a></li>
+    <li><a href="/notes/"><i class="fas fa-pen-fancy"></i> Notes </a></li>
+    <!-- <li><a href="/physics/"><i class="fas fa-atom"></i> Physics </a></li> -->
+    <li><a href="/physics/"><iconify-icon icon="game-icons:atom" style="vertical-align: -0.350em" width="1.4em" height="1.4em"></iconify-icon> Physics </a></li>
+    <!-- <li><a href="/coding/"><i class="fas fa-code"></i> Coding </a></li> -->
+    <li><a href="/coding/"><iconify-icon icon="ant-design:code-outlined" style="vertical-align: -0.350em" width="1.4em" height="1.4em"></iconify-icon> Coding </a></li>
+    <li><a href="/profiles/"><i class="fas fa-user-circle"></i> Profiles </a></li>
+    <!-- <li><a href="/contact/"><i class="fas fa-envelope"></i> Contact </a></li> -->
+ <div class="theme-switch-wrapper">
+    <label class="theme-switch" for="checkbox">
+        <input type="checkbox" id="checkbox" />
+        <div class="slider round"></div>
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+    </label>
+</div>
+<script src='/assets/js/themeswitch.js'></script>
+  </ul>
+  </header>
+</nav>
+
+
+<article class="markdown-body">
+
+<!-- <div class="post-categories"> -->
+<!--    -->
+<!--      -->
+<!--    -->
+<!--    -->
+<!--     <a href="/relativity-and-cosmology" class="Relativity-and-Cosmology"> -->
+<!--       <span class="post-category-icon"> -->
+<!--        <img src="/assets/images/categories/Relativity-and-Cosmology.png"> -->
+<!--        <p>Relativity and Cosmology</p> -->
+<!--       </span> -->
+<!--     </a> -->
+<!--    -->
+<!--    -->
+<!-- </div> -->
+
+<div class="post">
+  <h1 class="post-title">Friedman–Lemaître–Robertson–Walker-Metric</h1>
+  <!-- https://github.com/KaTeX/KaTeX/issues/2915 -->
+    <!-- <div style="display: none"> -->
+    <!--     \( -->
+    <!--     \NeedsTeXFormat{LaTeX2e}
+
+%%%%%%%%%%%%%%%%% MATH, SCIENCE AND SPECIAL SYMBOL PACKAGES %%%%%%%%%%%%%%%%%%%%%
+\RequirePackage{amsmath, amsfonts, amssymb, amsthm, nccmath, bbm, mathdots}         %   for mathematics, i.e. bbm for identity matrix
+%   -- https://www.ctan.org/pkg/amsmath                                         %
+%   -- https://www.ctan.org/pkg/amsfonts                                        %
+%   -- https://www.ctan.ebinger.cc/tex-archive/fonts/amsfonts/doc/amssymb.pdf   %
+%   -- https://www.ctan.org/pkg/amsthm                                          %
+%   -- https://www.ctan.org/pkg/nccmath                                         %
+%   -- https://www.ctan.org/pkg/bbm                                             %
+%   -- https://www.ctan.org/pkg/mathdots                                        %
+\RequirePackage[nointegrals]{wasysym}                                               %   for more symbols, i.e. astronomical symbols -- https://www.ctan.org/pkg/wasysym
+\RequirePackage{physics}                                                            %   for physics, i.e. brakets -- https://www.ctan.org/pkg/physics
+\RequirePackage{siunitx}                                                            %   for using si-units -- https://www.ctan.org/pkg/siunitx
+\RequirePackage{fontawesome}                                                        %   for fontawesome symbols -- https://www.ctan.org/pkg/fontawesome
+                                                                                %   for mathematical enhancements in LaTeX (American Mathematical Society), have a look at https://www.ctan.org/pkg/amslatex
+                                                                                %   for mathematical and scientific symbols, have a look a at 'The Comprehensive LaTeX Symbol List' -- https://ftp.mpi-inf.mpg.de/pub/tex/mirror/ftp.dante.de/pub/tex/info/symbols/comprehensive/symbols-a4.pdf
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% COLORS AND GRAPHICS PACKAGES %%%
+\RequirePackage{xcolor}                %   for using colors -- https://www.ctan.org/pkg/xcolor
+\RequirePackage{empheq}                %   for emphasizing equations -- https://www.ctan.org/pkg/empheq
+\RequirePackage[most]{tcolorbox}       %   for colored boxes - https://www.ctan.org/pkg/tcolorbox
+\RequirePackage{realboxes}             %   for more box options -- https://www.ctan.org/pkg/realboxes
+\RequirePackage{graphicx}              %   for using graphics -- https://www.ctan.org/pkg/graphicx
+\RequirePackage{eso-pic}               %   for picture options -- https://www.ctan.org/pkg/eso-pic
+\RequirePackage{transparent}           %   for transparency in pictures -- https://www.ctan.org/pkg/transparent
+\RequirePackage{standalone}            %   for compiling pictures and graphics in a seperate .tex-file and including it in the main document -- https://www.ctan.org/pkg/standalone
+\RequirePackage{tikz}                  %   for creating beatiful and precise graphics, i.e. picture of spherical coordinates -- https://www.ctan.org/pkg/pgf
+\RequirePackage{pgfplots}              %   for creating plots in two or three dimensions -- https://www.ctan.org/pkg/pgfplots
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% NUMERATE, HYPERLINK AND HIGHLIGHTING PACKAGES %%%
+\RequirePackage{caption}                                %   for more caption options in graphics -- https://www.ctan.org/pkg/caption
+\RequirePackage{enumerate}                              %   for numerating, i.e. sections -- https://www.ctan.org/pkg/enumerate
+\RequirePackage{footnotebackref}                        %   for hyperlinks of footnotes -- https://www.ctan.org/pkg/footnotebackref
+\RequirePackage{sepfootnotes}                           %   for seperate footnotes -- https://ctan.org/pkg/sepfootnotes
+\RequirePackage{hyperref}                               %   for highlighting/reference of links, i.e. websites -- https://www.ctan.org/pkg/hyperref
+%\RequirePackage{listings}                               %   for typesetting code -- https://www.ctan.org/pkg/listings
+%\RequirePackage{minted}                                 %   for highlighting code -- https://www.ctan.org/pkg/minted
+%\RequirePackage{pythonhighlight}                        %   for highlighting python code -- https://www.ctan.org/pkg/pythonhighlight
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%
+%%% OWN COMMANDS %%%
+%%% ============ %%%
+
+%%% MATH COMMANDS %%%
+% -- own commands for math symbols -- %
+\newcommand{\N}{\mathbb{N}}           %   for the set of natural numbers
+\newcommand{\Z}{\mathbb{Z}}           %   for the set of integers
+\newcommand{\Q}{\mathbb{Q}}           %   for the set of rational numbers
+\newcommand{\R}{\mathbb{R}}           %   for the set of real numbers
+\newcommand{\C}{\mathbb{C}}           %   for the set of complex numbers
+\newcommand{\D}{\mathrm{d}}           %   for mathroman d, i.e. differential d
+\newcommand{\E}{\mathrm{e}}           %   for mathroman e, i.e. Euler's constant
+\newcommand{\I}{\mathrm{i}}           %   for mathroman i, i.e. imaginary unit
+\newcommand{\1}{\mathbbm{1}}          %   for identity matrix
+\newcommand{\bs}{\boldsymbol}         %   for bold math symbols (instead of \textbf{} or \mathbf{}), i.e. for vectors in physcs
+\DeclareMathOperator{\diag}{diag}     %   for writing a diagonal matrix, i.e. sign convetion of Minkowski metric tensor \eta_{\mu \nu} = \diag(-,+,+,+)
+\newcommand{\latex}{\LaTeX\xspace}    %   for the LaTeX symbol
+% -- own command for theoremstyle, see amsthm -- %
+% \theoremstyle{plain}                             %
+% \newtheorem{definition}{Definition}              %
+%%%%%%%%%%%%%%%%%%%%%
+
+
+%%% XCOLOR COMMAND %%%
+% -- own command for \textcolor{}{} -- %
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+\newcommand{\green}[1]{\textcolor{green!50!black}{#1}}
+\newcommand{\blue}[1]{\textcolor{blue}{#1}}
+\newcommand{\cyan}[1]{\textcolor{cyan}{#1}}
+\newcommand{\purple}[1]{\textcolor{red!75!blue}{#1}}
+\newcommand{\orange}[1]{\textcolor{orange}{#1}}
+\newcommand{\grey}[1]{\textcolor{white!50!black}{#1}}
+%%%%%%%%%%%%%%%%%%%%%%
+ -->
+    <!--     %%%%%%%%%%%%%%%%% MATH, SCIENCE AND SPECIAL SYMBOL PACKAGES %%%%%%%%%%%%%%%%%%%%%
+\usepackage{amsmath, amsfonts, amssymb, amsthm, nccmath, bbm, mathdots}         %   for mathematics, i.e. bbm for identity matrix
+%   -- https://www.ctan.org/pkg/amsmath                                         %
+%   -- https://www.ctan.org/pkg/amsfonts                                        %
+%   -- https://www.ctan.ebinger.cc/tex-archive/fonts/amsfonts/doc/amssymb.pdf   %
+%   -- https://www.ctan.org/pkg/amsthm                                          %
+%   -- https://www.ctan.org/pkg/nccmath                                         %
+%   -- https://www.ctan.org/pkg/bbm                                             %
+%   -- https://www.ctan.org/pkg/mathdots                                        %
+\usepackage[nointegrals]{wasysym}                                               %   for more symbols, i.e. astronomical symbols -- https://www.ctan.org/pkg/wasysym
+\usepackage{physics}                                                            %   for physics, i.e. brakets -- https://www.ctan.org/pkg/physics
+\usepackage{siunitx}                                                            %   for using si-units -- https://www.ctan.org/pkg/siunitx
+\usepackage{fontawesome}                                                        %   for fontawesome symbols -- https://www.ctan.org/pkg/fontawesome
+                                                                                %   for mathematical enhancements in LaTeX (American Mathematical Society), have a look at https://www.ctan.org/pkg/amslatex
+                                                                                %   for mathematical and scientific symbols, have a look a at 'The Comprehensive LaTeX Symbol List' -- https://ftp.mpi-inf.mpg.de/pub/tex/mirror/ftp.dante.de/pub/tex/info/symbols/comprehensive/symbols-a4.pdf
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% COLORS AND GRAPHICS PACKAGES %%%
+\usepackage{xcolor}                %   for using colors -- https://www.ctan.org/pkg/xcolor
+\usepackage{empheq}                %   for emphasizing equations -- https://www.ctan.org/pkg/empheq
+\usepackage[most]{tcolorbox}       %   for colored boxes - https://www.ctan.org/pkg/tcolorbox
+\usepackage{realboxes}             %   for more box options -- https://www.ctan.org/pkg/realboxes
+\usepackage{graphicx}              %   for using graphics -- https://www.ctan.org/pkg/graphicx
+\usepackage{eso-pic}               %   for picture options -- https://www.ctan.org/pkg/eso-pic
+\usepackage{transparent}           %   for transparency in pictures -- https://www.ctan.org/pkg/transparent
+\usepackage{standalone}            %   for compiling pictures and graphics in a seperate .tex-file and including it in the main document -- https://www.ctan.org/pkg/standalone
+\usepackage{tikz}                  %   for creating beatiful and precise graphics, i.e. picture of spherical coordinates -- https://www.ctan.org/pkg/pgf
+\usepackage{pgfplots}              %   for creating plots in two or three dimensions -- https://www.ctan.org/pkg/pgfplots
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% NUMERATE, HYPERLINK AND HIGHLIGHTING PACKAGES %%%
+\usepackage{caption}                                %   for more caption options in graphics -- https://www.ctan.org/pkg/caption
+\usepackage{enumerate}                              %   for numerating, i.e. sections -- https://www.ctan.org/pkg/enumerate
+\usepackage{footnotebackref}                        %   for hyperlinks of footnotes -- https://www.ctan.org/pkg/footnotebackref
+\usepackage{sepfootnotes}                           %   for seperate footnotes -- https://ctan.org/pkg/sepfootnotes
+\usepackage{hyperref}                               %   for highlighting/reference of links, i.e. websites -- https://www.ctan.org/pkg/hyperref
+%\usepackage{listings}                               %   for typesetting code -- https://www.ctan.org/pkg/listings
+%\usepackage{minted}                                 %   for highlighting code -- https://www.ctan.org/pkg/minted
+%\usepackage{pythonhighlight}                        %   for highlighting python code -- https://www.ctan.org/pkg/pythonhighlight
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%
+%%% OWN COMMANDS %%%
+%%% ============ %%%
+
+%%% MATH COMMANDS %%%
+% -- own commands for math symbols -- %
+\newcommand{\N}{\mathbb{N}}           %   for the set of natural numbers
+\newcommand{\Z}{\mathbb{Z}}           %   for the set of integers
+\newcommand{\Q}{\mathbb{Q}}           %   for the set of rational numbers
+\newcommand{\R}{\mathbb{R}}           %   for the set of real numbers
+\newcommand{\C}{\mathbb{C}}           %   for the set of complex numbers
+\newcommand{\D}{\mathrm{d}}           %   for mathroman d, i.e. differential d
+\newcommand{\E}{\mathrm{e}}           %   for mathroman e, i.e. Euler's constant
+\newcommand{\I}{\mathrm{i}}           %   for mathroman i, i.e. imaginary unit
+\newcommand{\1}{\mathbbm{1}}          %   for identity matrix
+\newcommand{\bs}{\boldsymbol}         %   for bold math symbols (instead of \textbf{} or \mathbf{}), i.e. for vectors in physcs
+\DeclareMathOperator{\diag}{diag}     %   for writing a diagonal matrix, i.e. sign convetion of Minkowski metric tensor \eta_{\mu \nu} = \diag(-,+,+,+)
+\newcommand{\latex}{\LaTeX\xspace}    %   for the LaTeX symbol
+% -- own command for theoremstyle, see amsthm -- %
+% \theoremstyle{plain}                             %
+% \newtheorem{definition}{Definition}              %
+%%%%%%%%%%%%%%%%%%%%%
+
+
+%%% XCOLOR COMMAND %%%
+% -- own command for \textcolor{}{} -- %
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+\newcommand{\green}[1]{\textcolor{green!50!black}{#1}}
+\newcommand{\blue}[1]{\textcolor{blue}{#1}}
+\newcommand{\cyan}[1]{\textcolor{cyan}{#1}}
+\newcommand{\purple}[1]{\textcolor{red!75!blue}{#1}}
+\newcommand{\orange}[1]{\textcolor{orange}{#1}}
+\newcommand{\grey}[1]{\textcolor{white!50!black}{#1}}
+%%%%%%%%%%%%%%%%%%%%%%
+ -->
+    <!--     \) -->
+    <!-- </div> -->
+  <p>The Friedman–Lemaître–Robertson–Walker-Metric (or short: FLRW-Metric) is given by</p>
+
+\[\mathrm{d}s^{2} = - c^{2} \mathrm{d}t^2 + a^{2}(t) \biggl[\frac{1}{1 - kr^{2}} \mathrm{d}r^{2} + r^{2} \mathrm{d}\theta^{2} + r^{2} \sin^{2}(\theta) \mathrm{d}\phi^{2}\biggr].\]
+
+</div>
+
+</article>
+
+<div class="credits">
+
+<p>This site is <a href="https://github.com/DaHaCoder/danialhagemann.de" target="_blank" rel="noopener noreferrer"> open-source <iconify-icon inline icon="ant-design:github-filled" style="color: #7f77ff;"></iconify-icon></a>.
+<br>
+Created in  <iconify-icon inline icon="bxl:tux" style="color:#f8bf11"></iconify-icon> & <iconify-icon inline icon="raphael:vim" style="color:#019833"></iconify-icon> with <iconify-icon inline icon="ant-design:heart-filled" style="color:#ff007f"></iconify-icon>.
+<br>
+Credit goes to <a href="https://patrickhaussmann.de/" target="_blank" rel="noopener noreferrer">Patrick Haußmann</a>, <a href="https://nikolang.de" target="_blank" rel="noopener noreferrer">Niko Lang</a> and <a href="https://ejmastnak.com" target="_blank" rel="noopener noreferrer">Elijan J. Mastnak</a>.
+</p>
+
+</div>
+
+</body>
+
+</html>
