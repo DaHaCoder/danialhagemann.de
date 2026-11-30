@@ -51,7 +51,42 @@
             {left: "\\[", right: "\\]", display: true}
             ],
           // • rendering keys, e.g.:
-          throwOnError : false
+          throwOnError : false,
+          macros: {
+            // --- Hilfsmakros für optionale [...] Argumente (wie im physics-Paket) ---
+            "\\ddOpt": "\\,\\mathrm{d}^{#1}#2",
+            "\\ddNoOpt": "\\,\\mathrm{d}#1",
+            "\\dvOpt": "\\frac{\\mathrm{d}^{#1}#2}{\\mathrm{d}#3^{#1}}",
+            "\\dvNoOpt": "\\frac{\\mathrm{d}#1}{\\mathrm{d}#2}",
+            "\\pdvOpt": "\\frac{\\partial^{#1}#2}{\\partial #3^{#1}}",
+            "\\pdvNoOpt": "\\frac{\\partial #1}{\\partial #2}",
+
+            // --- Eigentliche physics-Makros ---
+            "\\dd": "\\@ifnextchar[{\\ddOpt}{\\ddNoOpt}",
+            "\\dv": "\\@ifnextchar[{\\dvOpt}{\\dvNoOpt}",
+            "\\pdv": "\\@ifnextchar[{\\pdvOpt}{\\pdvNoOpt}",
+
+            // --- Sets & Konstanten ---
+            "\\N": "\\mathbb{N}",
+            "\\Z": "\\mathbb{Z}",
+            "\\Q": "\\mathbb{Q}",
+            "\\R": "\\mathbb{R}",
+            "\\C": "\\mathbb{C}",
+            "\\D": "\\mathrm{d}",
+            "\\E": "\\mathrm{e}",
+            "\\I": "\\mathrm{i}",
+
+            // --- Vektoren & Operatoren ---
+            "\\vb": "\\boldsymbol{#1}",
+            "\\vu": "\\hat{\\boldsymbol{#1}}",
+            "\\vdot": "\\boldsymbol{\\cdot}",
+            "\\cp": "\\boldsymbol{\\times}",
+            "\\grad": "\\boldsymbol{\\nabla} #1",
+            "\\div": "\\boldsymbol{\\nabla \\cdot #1}",
+            "\\curl": "\\boldsymbol{\\nabla \\times #1}",
+            "\\laplacian": "\\nabla^{2} #1",
+            "\\box": "\\Box #1"
+          }
         });
     });
 </script>

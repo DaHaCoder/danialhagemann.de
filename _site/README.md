@@ -1,5 +1,5 @@
-## gh-test-danialhagemann-de
+## danialhagemann-de
 
 Test for my personal website.
 
-https://gh-test.danialhagemann.de
+https://danialhagemann.de
